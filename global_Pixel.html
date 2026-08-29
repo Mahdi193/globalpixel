@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Buy a pixel for €0.99 and place your ad or logo on an interactive 100,000-pixel globe."
+    />
+    <title>Buy Pixels for €0.99 | Pixel Planet</title>
+    <style>
+      :root {
+        --ink: #f4f1e8;
+        --muted: #9da7a2;
+        --line: rgba(218, 235, 224, 0.14);
+        --deep: #071119;
+        --mint: #73e5d0;
+        --lime: #c7e97c;
+        --orange: #f6b45b;
+        --cream: #f4f1e8;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        --serif: Georgia, "Times New Roman", serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--deep);
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 78% 6%, rgba(46, 116, 111, 0.14), transparent 27rem),
+          radial-gradient(circle at 8% 44%, rgba(26, 80, 90, 0.12), transparent 31rem),
+          var(--deep);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      ::selection {
+        background: var(--orange);
+        color: var(--deep);
+      }
+
+      .site-shell {
+        width: min(100%, 1440px);
+        margin: 0 auto;
+        padding: 0 5.5vw;
+        overflow: hidden;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 92px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .brand-mark {
+        display: grid;
+        grid-template-columns: repeat(3, 5px);
+        gap: 3px;
+        width: 21px;
+        transform: rotate(45deg);
+      }
+
+      .brand-mark span {
+        display: block;
+        width: 5px;
+        height: 5px;
+        border-radius: 1px;
+        background: var(--mint);
+      }
+
+      .brand-mark span:nth-child(2) {
+        background: var(--lime);
+      }
+
+      .brand-mark span:nth-child(3) {
+        background: var(--orange);
+      }
+
+      .topbar-link {
+        transition: color 180ms ease;
+      }
+
+      .topbar-link:hover,
+      .topbar-link:focus-visible {
+        color: var(--mint);
+      }
+
+      .hero-section {
+        display: grid;
+        grid-template-columns: minmax(0, 0.87fr) minmax(440px, 1.13fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 7rem);
+        min-height: 720px;
+        padding: clamp(4rem, 8vw, 8rem) 0 clamp(5rem, 9vw, 9rem);
+      }
+
+      .hero-copy {
+        max-width: 610px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0 0 1.7rem;
+        color: var(--mint);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--mint);
+        box-shadow: 0 0 0 5px rgba(115, 229, 208, 0.08), 0 0 14px rgba(115, 229, 208, 0.65);
+      }
+
+      .eyebrow-dot.warm {
+        background: var(--orange);
+        box-shadow: 0 0 0 5px rgba(246, 180, 91, 0.08), 0 0 14px rgba(246, 180, 91, 0.65);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        letter-spacing: -0.055em;
+      }
+
+      h1 {
+        max-width: 720px;
+        margin-bottom: 1.8rem;
+        color: var(--cream);
+        font-size: clamp(3.45rem, 6.2vw, 6.2rem);
+        line-height: 0.91;
+      }
+
+      h1 span,
+      h2 span {
+        color: var(--lime);
+      }
+
+      h1 em {
+        color: var(--orange);
+        font-style: italic;
+      }
+
+      .hero-description {
+        max-width: 500px;
+        margin-bottom: 2.5rem;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        margin-bottom: 4rem;
+      }
+
+      .primary-button,
+      .secondary-button,
+      .control-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.9rem;
+        border: 1px solid transparent;
+        transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+      }
+
+      .primary-button {
+        min-height: 52px;
+        padding: 0 1.3rem;
+        background: var(--lime);
+        color: #142016;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .primary-button:hover,
+      .primary-button:focus-visible {
+        background: var(--cream);
+        transform: translateY(-2px);
+      }
+
+      .micro-note {
+        margin: 0;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: clamp(1.5rem, 4vw, 4rem);
+      }
+
+      .hero-stats div {
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .hero-stats strong {
+        color: var(--cream);
+        font-family: var(--serif);
+        font-size: 1.4rem;
+        font-weight: 400;
+        letter-spacing: -0.04em;
+      }
+
+      .hero-stats span {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.59rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .globe-card {
+        position: relative;
+        padding: 1.15rem;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(19, 44, 49, 0.45), rgba(6, 18, 26, 0.72));
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.2);
+      }
+
+      .globe-card::before {
+        position: absolute;
+        inset: 0.55rem;
+        border: 1px solid rgba(115, 229, 208, 0.05);
+        content: "";
+        pointer-events: none;
+      }
+
+      .globe-card-header,
+      .globe-toolbar,
+      .selection-detail,
+      .contact-card-top,
+      .footer {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .globe-card-header,
+      .globe-toolbar,
+      .selection-detail {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        color: var(--muted);
+      }
+
+      .globe-card-header {
+        padding: 0.4rem 0.35rem 0.7rem;
+      }
+
+      .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--mint);
+      }
+
+      .live-badge span {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--mint);
+        box-shadow: 0 0 9px var(--mint);
+      }
+
+      .globe-stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        min-height: 430px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 49%, rgba(43, 124, 125, 0.15), transparent 37%),
+          radial-gradient(circle at 50% 50%, rgba(10, 26, 34, 0.6), rgba(4, 12, 19, 0.85) 68%);
+      }
+
+      .globe-stage::after {
+        position: absolute;
+        inset: 11%;
+        border: 1px solid rgba(115, 229, 208, 0.06);
+        border-radius: 50%;
+        box-shadow: inset 0 0 50px rgba(115, 229, 208, 0.04), 0 0 60px rgba(115, 229, 208, 0.04);
+        content: "";
+        pointer-events: none;
+      }
+
+      .globe-grid-lines {
+        position: absolute;
+        width: 78%;
+        height: 78%;
+        border: 1px solid rgba(115, 229, 208, 0.05);
+        border-radius: 50%;
+        box-shadow: 0 0 0 30px rgba(115, 229, 208, 0.015), 0 0 0 61px rgba(115, 229, 208, 0.012);
+        pointer-events: none;
+      }
+
+      .globe-canvas {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        max-width: 720px;
+        max-height: 720px;
+        cursor: grab;
+        touch-action: none;
+        outline: none;
+      }
+
+      .globe-canvas:active {
+        cursor: grabbing;
+      }
+
+      .globe-canvas:focus-visible {
+        outline: 1px solid var(--orange);
+        outline-offset: -1px;
+      }
+
+      .globe-caption {
+        position: absolute;
+        right: 1rem;
+        bottom: 1rem;
+        left: 1rem;
+        z-index: 3;
+        display: flex;
+        justify-content: space-between;
+        color: rgba(157, 167, 162, 0.68);
+        font-family: var(--mono);
+        font-size: 0.55rem;
+        letter-spacing: 0.1em;
+        pointer-events: none;
+      }
+
+      .globe-toolbar {
+        padding: 0.8rem 0.35rem 0.25rem;
+      }
+
+      .pixel-readout {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+
+      .readout-label {
+        color: var(--muted);
+      }
+
+      .readout-value {
+        color: var(--orange);
+        font-weight: 700;
+      }
+
+      .readout-muted {
+        color: rgba(157, 167, 162, 0.66);
+        text-transform: none;
+      }
+
+      .globe-buttons {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .control-button {
+        min-height: 30px;
+        padding: 0 0.7rem;
+        border-color: var(--line);
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.58rem;
+        text-transform: uppercase;
+      }
+
+      .control-button:hover,
+      .control-button:focus-visible {
+        border-color: rgba(115, 229, 208, 0.42);
+        color: var(--mint);
+      }
+
+      .selection-detail {
+        padding: 0.75rem 0.35rem 0.15rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+      }
+
+      .selection-detail a {
+        color: var(--orange);
+        transition: color 180ms ease;
+      }
+
+      .selection-detail a:hover,
+      .selection-detail a:focus-visible {
+        color: var(--cream);
+      }
+
+      .how-section {
+        display: grid;
+        grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.4fr);
+        gap: clamp(3rem, 9vw, 11rem);
+        padding: clamp(4rem, 8vw, 8rem) 0;
+        border-top: 1px solid var(--line);
+      }
+
+      h2 {
+        margin-bottom: 0;
+        color: var(--cream);
+        font-size: clamp(3rem, 5vw, 5.2rem);
+        line-height: 0.94;
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        align-self: end;
+        background: var(--line);
+      }
+
+      .step-card {
+        min-height: 230px;
+        padding: 1.4rem;
+        background: var(--deep);
+      }
+
+      .featured-step {
+        background: rgba(27, 58, 58, 0.42);
+      }
+
+      .step-number {
+        display: block;
+        margin-bottom: 3.5rem;
+        color: var(--orange);
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+      }
+
+      .step-card h3 {
+        margin-bottom: 0.7rem;
+        color: var(--cream);
+        font-family: var(--serif);
+        font-size: 1.35rem;
+        font-weight: 400;
+        letter-spacing: -0.04em;
+      }
+
+      .step-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.65;
+      }
+
+      .contact-section {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(360px, 0.75fr);
+        gap: clamp(3rem, 10vw, 13rem);
+        align-items: end;
+        padding: clamp(4.5rem, 9vw, 9rem) 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .contact-copy {
+        max-width: 600px;
+      }
+
+      .contact-copy > p:last-child {
+        max-width: 470px;
+        margin: 2rem 0 0;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .contact-card {
+        padding: clamp(1.4rem, 3vw, 2.25rem);
+        border: 1px solid rgba(246, 180, 91, 0.32);
+        background: linear-gradient(145deg, rgba(57, 48, 33, 0.46), rgba(20, 28, 28, 0.55));
+      }
+
+      .contact-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 2.25rem;
+        color: var(--orange);
+      }
+
+      .mail-icon {
+        display: grid;
+        place-items: center;
+        width: 29px;
+        height: 29px;
+        border: 1px solid rgba(246, 180, 91, 0.32);
+        color: var(--orange);
+        font-size: 0.9rem;
+      }
+
+      .email-link {
+        display: block;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid var(--line);
+        color: var(--cream);
+        font-family: var(--serif);
+        font-size: clamp(1.15rem, 2.2vw, 1.8rem);
+        letter-spacing: -0.035em;
+        overflow-wrap: anywhere;
+        transition: color 180ms ease;
+      }
+
+      .email-link:hover,
+      .email-link:focus-visible {
+        color: var(--orange);
+      }
+
+      .email-help {
+        min-height: 3rem;
+        margin: 1rem 0 1.6rem;
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.55;
+      }
+
+      .contact-actions {
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .full-width {
+        width: 100%;
+      }
+
+      .secondary-button {
+        min-height: 44px;
+        border-color: var(--line);
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.74rem;
+      }
+
+      .secondary-button:hover,
+      .secondary-button:focus-visible {
+        border-color: rgba(244, 241, 232, 0.38);
+        color: var(--cream);
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.7rem 0 2rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+      }
+
+      .footer span:first-child {
+        color: var(--cream);
+      }
+
+      @media (max-width: 1000px) {
+        .hero-section {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+
+        .hero-copy {
+          max-width: 730px;
+        }
+
+        .globe-card {
+          width: min(100%, 720px);
+          justify-self: center;
+        }
+
+        .how-section,
+        .contact-section {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .steps-grid {
+          max-width: 800px;
+        }
+
+        .contact-card {
+          width: min(100%, 640px);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .site-shell {
+          padding: 0 1.1rem;
+        }
+
+        .topbar {
+          min-height: 76px;
+          font-size: 0.56rem;
+        }
+
+        .topbar-link {
+          max-width: 130px;
+          text-align: right;
+        }
+
+        .hero-section {
+          padding-top: 4.5rem;
+        }
+
+        h1 {
+          font-size: clamp(3.2rem, 15vw, 5rem);
+        }
+
+        .hero-stats {
+          justify-content: space-between;
+          gap: 0.7rem;
+        }
+
+        .hero-stats strong {
+          font-size: 1.15rem;
+        }
+
+        .hero-stats span {
+          font-size: 0.5rem;
+        }
+
+        .globe-card {
+          padding: 0.7rem;
+        }
+
+        .globe-stage {
+          min-height: 0;
+        }
+
+        .globe-toolbar,
+        .selection-detail {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .globe-buttons {
+          width: 100%;
+        }
+
+        .control-button {
+          flex: 1;
+        }
+
+        .steps-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .step-card {
+          min-height: 180px;
+        }
+
+        .step-number {
+          margin-bottom: 2rem;
+        }
+
+        .contact-section {
+          padding-bottom: 5rem;
+        }
+
+        .contact-card {
+          min-width: 0;
+        }
+
+        .footer {
+          align-items: flex-start;
+          flex-direction: column;
+          font-size: 0.52rem;
+          line-height: 1.5;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="site-shell">
+      <nav class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Pixel Planet home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>PIXEL / PLANET</span>
+        </a>
+        <a class="topbar-link" href="#contact">Contact to reserve <span aria-hidden="true">↗</span></a>
+      </nav>
+
+      <section id="top" class="hero-section">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A living digital billboard</p>
+          <h1>Buy Pixels for <span>€0.99</span> and have your <em>ad or logo</em> on it!</h1>
+          <p class="hero-description">
+            Claim a tiny point on a rotating globe made from 100,000 individual pixels.
+            Your space is small. Your idea is visible everywhere.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#globe">Choose a pixel <span aria-hidden="true">↓</span></a>
+            <p class="micro-note">One pixel · €0.99 · No auction</p>
+          </div>
+          <div class="hero-stats" aria-label="Pixel canvas facts">
+            <div><strong>100,000</strong><span>available pixels</span></div>
+            <div><strong>€0.99</strong><span>per pixel</span></div>
+            <div><strong>1 globe</strong><span>your place on it</span></div>
+          </div>
+        </div>
+
+        <div id="globe" class="globe-card">
+          <div class="globe-card-header">
+            <span>THE 100K CANVAS</span>
+            <span class="live-badge"><span></span> LIVE ROTATION</span>
+          </div>
+          <div class="globe-stage">
+            <div class="globe-grid-lines" aria-hidden="true"></div>
+            <canvas
+              id="globeCanvas"
+              class="globe-canvas"
+              role="img"
+              tabindex="0"
+              aria-label="Interactive globe made from 100,000 pixels. Drag to rotate or select a pixel."
+            ></canvas>
+            <div class="globe-caption" aria-hidden="true">
+              <span>DRAG TO ROTATE</span><span>CLICK TO SELECT</span>
+            </div>
+          </div>
+          <div class="globe-toolbar">
+            <div class="pixel-readout" aria-live="polite">
+              <span class="readout-label">SELECTED PIXEL</span>
+              <span id="readoutValue" class="readout-muted">Pick any glowing point</span>
+            </div>
+            <div class="globe-buttons">
+              <button id="pauseButton" type="button" class="control-button">Pause</button>
+              <button id="resetButton" type="button" class="control-button">Reset view</button>
+            </div>
+          </div>
+          <div id="selectionDetail" class="selection-detail" hidden>
+            <span id="coordinates"></span>
+            <a id="pixelRequest" href="#contact">Request this pixel ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section" aria-labelledby="how-title">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Simple by design</p>
+          <h2 id="how-title">A small pixel.<br /><span>A permanent signal.</span></h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Pick your point</h3>
+            <p>Drag the globe, then click a glowing pixel to create a request for its unique ID.</p>
+          </article>
+          <article class="step-card featured-step">
+            <span class="step-number">02</span>
+            <h3>Email your logo</h3>
+            <p>Send your advertising logo as a photo or image attachment to the address below.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Get on the globe</h3>
+            <p>Tell us what your pixel should link to. We’ll reply with the next steps.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section" aria-labelledby="contact-title">
+        <div class="contact-copy">
+          <p class="eyebrow"><span class="eyebrow-dot warm"></span> Ready when you are</p>
+          <h2 id="contact-title">Put your mark<br /><span>on the planet.</span></h2>
+          <p>
+            To buy a pixel, contact us by email. Please include your preferred pixel ID
+            and attach your advertising logo as a photo or image file.
+          </p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-top">
+            <span>RESERVATIONS / LOGOS</span><span class="mail-icon" aria-hidden="true">✉</span>
+          </div>
+          <a id="emailLink" class="email-link" href="mailto:heißlava4656@gmail.com">heißlava4656@gmail.com</a>
+          <p id="emailHelp" class="email-help">
+            Your email can include a logo image attachment. Select a pixel above to include its ID automatically.
+          </p>
+          <div class="contact-actions">
+            <a id="emailButton" class="primary-button full-width" href="mailto:heißlava4656@gmail.com">
+              Email your logo <span aria-hidden="true">↗</span>
+            </a>
+            <button id="copyButton" type="button" class="secondary-button">Copy email address</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>PIXEL / PLANET</span><span>One globe · 100,000 pixels · €0.99 each</span>
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+
+      const POINT_COUNT = 100000;
+      const EMAIL = "heißlava4656@gmail.com";
+      const canvas = document.getElementById("globeCanvas");
+      const readoutValue = document.getElementById("readoutValue");
+      const selectionDetail = document.getElementById("selectionDetail");
+      const coordinates = document.getElementById("coordinates");
+      const pixelRequest = document.getElementById("pixelRequest");
+      const emailLink = document.getElementById("emailLink");
+      const emailButton = document.getElementById("emailButton");
+      const emailHelp = document.getElementById("emailHelp");
+      const pauseButton = document.getElementById("pauseButton");
+      const resetButton = document.getElementById("resetButton");
+      const copyButton = document.getElementById("copyButton");
+      const context = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const landRegions = [
+        { lat: 44, lon: -105, latRadius: 26, lonRadius: 43 },
+        { lat: 16, lon: -78, latRadius: 18, lonRadius: 19 },
+        { lat: -16, lon: -61, latRadius: 31, lonRadius: 20 },
+        { lat: 7, lon: 20, latRadius: 34, lonRadius: 25 },
+        { lat: 49, lon: 34, latRadius: 16, lonRadius: 28 },
+        { lat: 53, lon: 93, latRadius: 24, lonRadius: 68 },
+        { lat: 25, lon: 119, latRadius: 15, lonRadius: 25 },
+        { lat: -24, lon: 134, latRadius: 15, lonRadius: 25 },
+        { lat: 72, lon: -42, latRadius: 14, lonRadius: 18 },
+        { lat: 35, lon: 143, latRadius: 10, lonRadius: 12 },
+      ];
+
+      const rotation = { pitch: -0.16, yaw: 0.35 };
+      const pointer = { active: false, moved: false, x: 0, y: 0 };
+      const points = makePoints();
+      let selectedIndex = null;
+      let paused = reducedMotion.matches;
+      let animationFrame = 0;
+
+      function longitudeDistance(first, second) {
+        const distance = Math.abs(first - second) % 360;
+        return distance > 180 ? 360 - distance : distance;
+      }
+
+      function isLand(lat, lon) {
+        return landRegions.some((region) => {
+          const latDelta = (lat - region.lat) / region.latRadius;
+          const lonDelta = longitudeDistance(lon, region.lon) / region.lonRadius;
+          return latDelta * latDelta + lonDelta * lonDelta < 1;
+        });
+      }
+
+      function makePoints() {
+        const result = new Array(POINT_COUNT);
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        const verticalStep = 2 / POINT_COUNT;
+
+        for (let index = 0; index < POINT_COUNT; index += 1) {
+          const y = 1 - (index + 0.5) * verticalStep;
+          const radius = Math.sqrt(Math.max(0, 1 - y * y));
+          const theta = index * goldenAngle;
+          const x = Math.cos(theta) * radius;
+          const z = Math.sin(theta) * radius;
+          const lat = (Math.asin(y) * 180) / Math.PI;
+          const lon = (Math.atan2(z, x) * 180) / Math.PI;
+          result[index] = { x, y, z, lat, lon, land: isLand(lat, lon) };
+        }
+
+        return result;
+      }
+
+      function projectPoint(point, size) {
+        const cosYaw = Math.cos(rotation.yaw);
+        const sinYaw = Math.sin(rotation.yaw);
+        const cosPitch = Math.cos(rotation.pitch);
+        const sinPitch = Math.sin(rotation.pitch);
+        const yawX = point.x * cosYaw + point.z * sinYaw;
+        const yawZ = -point.x * sinYaw + point.z * cosYaw;
+        const rotatedY = point.y * cosPitch - yawZ * sinPitch;
+        const depth = point.y * sinPitch + yawZ * cosPitch;
+
+        if (depth < -0.04) return null;
+
+        const center = size / 2;
+        const globeRadius = size * 0.39;
+        return {
+          x: center + yawX * globeRadius,
+          y: center - rotatedY * globeRadius,
+          depth,
+        };
+      }
+
+      function drawGlobe() {
+        if (!context || canvas.width === 0) return;
+
+        const size = canvas.width;
+        const center = size / 2;
+        const globeRadius = size * 0.39;
+        context.clearRect(0, 0, size, size);
+
+        const halo = context.createRadialGradient(
+          center - globeRadius * 0.35,
+          center - globeRadius * 0.4,
+          globeRadius * 0.05,
+          center,
+          center,
+          globeRadius * 1.1,
+        );
+        halo.addColorStop(0, "rgba(107, 231, 206, 0.16)");
+        halo.addColorStop(0.68, "rgba(34, 157, 160, 0.06)");
+        halo.addColorStop(1, "rgba(7, 17, 26, 0)");
+        context.fillStyle = halo;
+        context.beginPath();
+        context.arc(center, center, globeRadius * 1.12, 0, Math.PI * 2);
+        context.fill();
+
+        context.strokeStyle = "rgba(111, 229, 204, 0.14)";
+        context.lineWidth = Math.max(1, size * 0.0012);
+        context.beginPath();
+        context.arc(center, center, globeRadius, 0, Math.PI * 2);
+        context.stroke();
+
+        for (let index = 0; index < points.length; index += 1) {
+          const point = points[index];
+          const projected = projectPoint(point, size);
+          if (!projected) continue;
+
+          const depth = Math.max(0, projected.depth);
+          context.globalAlpha = 0.17 + depth * 0.82;
+          context.fillStyle = point.land ? "#c6e87a" : "#72e4d0";
+          const dotSize = point.land ? 1.35 + depth * 0.9 : 0.92 + depth * 0.6;
+          context.fillRect(projected.x, projected.y, dotSize, dotSize);
+        }
+
+        if (selectedIndex !== null) {
+          const selected = projectPoint(points[selectedIndex], size);
+          if (selected) {
+            context.globalAlpha = 1;
+            context.strokeStyle = "#f6b45b";
+            context.lineWidth = Math.max(2, size * 0.003);
+            context.beginPath();
+            context.arc(selected.x, selected.y, Math.max(7, size * 0.014), 0, Math.PI * 2);
+            context.stroke();
+            context.fillStyle = "#fff2c1";
+            context.beginPath();
+            context.arc(selected.x, selected.y, Math.max(2, size * 0.004), 0, Math.PI * 2);
+            context.fill();
+          }
+        }
+
+        context.globalAlpha = 1;
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const size = Math.max(320, Math.floor(Math.min(rect.width, rect.height) * pixelRatio));
+        if (canvas.width !== size || canvas.height !== size) {
+          canvas.width = size;
+          canvas.height = size;
+        }
+        drawGlobe();
+      }
+
+      function pixelId(index) {
+        return `PX-${String(index + 1).padStart(6, "0")}`;
+      }
+
+      function formatCoordinate(value, positive, negative) {
+        const direction = value >= 0 ? positive : negative;
+        return `${Math.abs(value).toFixed(1)}° ${direction}`;
+      }
+
+      function setMailLinks() {
+        const id = selectedIndex === null ? null : pixelId(selectedIndex);
+        const subject = id ? `Pixel request — ${id}` : "Pixel advertising request";
+        const body = id
+          ? `Hello, I would like to reserve ${id} on the 100,000-pixel globe. I have attached my advertising logo as an image file.`
+          : "Hello, I would like to reserve a pixel on the 100,000-pixel globe. I have attached my advertising logo as an image file.";
+        const href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        emailLink.href = href;
+        emailButton.href = href;
+
+        if (id) {
+          readoutValue.className = "readout-value";
+          readoutValue.textContent = id;
+          coordinates.textContent = `${formatCoordinate(points[selectedIndex].lat, "N", "S")} · ${formatCoordinate(points[selectedIndex].lon, "E", "W")}`;
+          selectionDetail.hidden = false;
+          pixelRequest.href = href;
+          emailHelp.textContent = `Your email can include a logo image attachment. Selected: ${id}.`;
+        } else {
+          readoutValue.className = "readout-muted";
+          readoutValue.textContent = "Pick any glowing point";
+          selectionDetail.hidden = true;
+          emailHelp.textContent = "Your email can include a logo image attachment. Select a pixel above to include its ID automatically.";
+        }
+      }
+
+      function selectPixelAt(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const targetX = (clientX - rect.left) * scaleX;
+        const targetY = (clientY - rect.top) * scaleY;
+        let closestIndex = -1;
+        let closestDistance = Math.max(18, canvas.width * 0.038);
+
+        for (let index = 0; index < points.length; index += 1) {
+          const projected = projectPoint(points[index], canvas.width);
+          if (!projected) continue;
+          const distance = Math.hypot(projected.x - targetX, projected.y - targetY);
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestIndex = index;
+          }
+        }
+
+        if (closestIndex >= 0) {
+          selectedIndex = closestIndex;
+          setMailLinks();
+          drawGlobe();
+        }
+      }
+
+      canvas.addEventListener("pointerdown", (event) => {
+        canvas.setPointerCapture(event.pointerId);
+        pointer.active = true;
+        pointer.moved = false;
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+      });
+
+      canvas.addEventListener("pointermove", (event) => {
+        if (!pointer.active) return;
+        const deltaX = event.clientX - pointer.x;
+        const deltaY = event.clientY - pointer.y;
+        if (Math.abs(deltaX) + Math.abs(deltaY) > 3) pointer.moved = true;
+        rotation.yaw += deltaX * 0.008;
+        rotation.pitch = Math.max(-1.05, Math.min(1.05, rotation.pitch + deltaY * 0.008));
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        drawGlobe();
+      });
+
+      function finishPointer(event) {
+        if (!pointer.moved) selectPixelAt(event.clientX, event.clientY);
+        pointer.active = false;
+        if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+      }
+
+      canvas.addEventListener("pointerup", finishPointer);
+      canvas.addEventListener("pointercancel", () => { pointer.active = false; });
+      canvas.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        selectedIndex = points.findIndex((point) => point.z > 0.92);
+        if (selectedIndex < 0) selectedIndex = 0;
+        setMailLinks();
+        drawGlobe();
+      });
+
+      pauseButton.addEventListener("click", () => {
+        paused = !paused;
+        pauseButton.textContent = paused ? "Resume" : "Pause";
+      });
+
+      resetButton.addEventListener("click", () => {
+        rotation.pitch = -0.16;
+        rotation.yaw = 0.35;
+        selectedIndex = null;
+        setMailLinks();
+        drawGlobe();
+      });
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(EMAIL);
+          copyButton.textContent = "Email copied";
+          window.setTimeout(() => { copyButton.textContent = "Copy email address"; }, 1800);
+        } catch {
+          window.location.href = `mailto:${EMAIL}`;
+        }
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+      if ("ResizeObserver" in window) new ResizeObserver(resizeCanvas).observe(canvas);
+      resizeCanvas();
+      setMailLinks();
+
+      function animate() {
+        if (!paused && !pointer.active) rotation.yaw += 0.0024;
+        drawGlobe();
+        animationFrame = window.requestAnimationFrame(animate);
+      }
+
+      animationFrame = window.requestAnimationFrame(animate);
+      window.addEventListener("beforeunload", () => window.cancelAnimationFrame(animationFrame));
+    </script>
+  </body>
+</html>
